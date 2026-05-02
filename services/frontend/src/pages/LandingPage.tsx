@@ -17,20 +17,14 @@ const HomePage = () => {
         url="https://vormirex.com/home"
       />
       <VormirexLanding />
-      <SoundFamiliar />
-      <section id="about">
-        <Whatisvormirex />
-      </section>
-      <section id="features">
-        <BuiltForEveryone />
-      </section>
-      <section id="courses">
-        <CourseGrid />
-      </section>
-      <section id="pricing">
-        <PricingSection />
-      </section>
-      <LearningCTA />
+      <div className="page-sections">
+        <SoundFamiliar />
+        <section id="about"><Whatisvormirex /></section>
+        <section id="features"><BuiltForEveryone /></section>
+        <section id="courses"><CourseGrid /></section>
+        <section id="pricing"><PricingSection /></section>
+        <LearningCTA />
+      </div>
     </div>
   );
 };

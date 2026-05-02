@@ -98,6 +98,7 @@ const PricingSection: React.FC<Props> = ({ plans = DEFAULT_PLANS }) => {
               </ul>
 
               <button
+                type="button"
                 className={`cta-button ${
                   plan.isPopular ? 'primary' : 'secondary'
                 }`}
@@ -111,7 +112,6 @@ const PricingSection: React.FC<Props> = ({ plans = DEFAULT_PLANS }) => {
 
       <style>{`
         .pricing-container {
-          background-color: #0a0a12;
           color: #ffffff;
           padding: 60px 20px;
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -131,8 +131,7 @@ const PricingSection: React.FC<Props> = ({ plans = DEFAULT_PLANS }) => {
           margin-bottom: 12px;
         }
 
-        /* UPDATED: Highlight color */
-        .header .highlight { color: #6aece1; }
+        .header .highlight { background: linear-gradient(90deg, #a78bfa, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .header p { color: #8e8e93; font-size: 16px; }
 
         .cards-wrapper {
@@ -145,31 +144,54 @@ const PricingSection: React.FC<Props> = ({ plans = DEFAULT_PLANS }) => {
         }
 
         .card {
-          background: rgba(255, 255, 255, 0.03);
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          background: linear-gradient(145deg, #162032 0%, #1d3353 55%, #1f3860 100%);
+          border: 1px solid rgba(255, 255, 255, 0.10);
           border-radius: 20px;
-          padding: 32px 24px; 
+          padding: 32px 24px;
           position: relative;
-          transition: transform 0.3s ease;
+          transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
           display: flex;
           flex-direction: column;
+          overflow: hidden;
+          box-shadow:
+            0 1px 0 rgba(255,255,255,0.08) inset,
+            0 8px 28px rgba(0, 0, 0, 0.55);
         }
 
-        /* UPDATED: Popular card styling using RGBA of #6aece1 */
+        .card::before {
+          content: '';
+          position: absolute;
+          top: 0; left: 10%; right: 10%;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+          pointer-events: none;
+        }
+
+        .card:hover {
+          transform: translateY(-4px);
+          border-color: rgba(139,92,246,0.35);
+          box-shadow:
+            0 1px 0 rgba(255,255,255,0.10) inset,
+            0 20px 45px rgba(0,0,0,0.65),
+            0 0 36px rgba(124,58,237,0.10);
+        }
+
         .card.popular {
-          background: rgba(106, 236, 225, 0.05);
-          border: 1px solid rgba(106, 236, 225, 0.4);
-          box-shadow: 0 0 30px rgba(106, 236, 225, 0.05);
+          background: linear-gradient(145deg, #1e1040 0%, #2d1b6e 55%, #1e1b5e 100%);
+          border: 1px solid rgba(139, 92, 246, 0.45);
+          box-shadow:
+            0 1px 0 rgba(167,139,250,0.12) inset,
+            0 8px 32px rgba(0,0,0,0.55),
+            0 0 40px rgba(124,58,237,0.12);
         }
 
-        /* UPDATED: Badge background */
         .badge {
           position: absolute;
           top: -12px;
           left: 50%;
           transform: translateX(-50%);
-          background: #6aece1;
-          color: #000;
+          background: linear-gradient(135deg, #7c3aed, #4f46e5);
+          color: #fff;
           padding: 4px 12px;
           border-radius: 20px;
           font-size: 11px;
@@ -177,6 +199,8 @@ const PricingSection: React.FC<Props> = ({ plans = DEFAULT_PLANS }) => {
           display: flex;
           align-items: center;
           gap: 4px;
+          box-shadow: 0 2px 10px rgba(124,58,237,0.45);
+          white-space: nowrap;
         }
 
         .plan-name {
@@ -219,12 +243,11 @@ const PricingSection: React.FC<Props> = ({ plans = DEFAULT_PLANS }) => {
           color: #d1d1d6;
         }
 
-        /* UPDATED: Check icon color */
-        .check-icon { color: #6aece1; flex-shrink: 0; }
+        .check-icon { color: #a78bfa; flex-shrink: 0; }
 
         .cta-button {
           width: 100%;
-          padding: 12px; 
+          padding: 12px;
           border-radius: 10px;
           font-size: 14px;
           font-weight: 700;
@@ -238,27 +261,30 @@ const PricingSection: React.FC<Props> = ({ plans = DEFAULT_PLANS }) => {
           transform: translateY(-2px);
         }
 
-        /* UPDATED: Primary button background */
-        .cta-button.primary { 
-          background: #6aece1; 
-          color: #000; 
-          box-shadow: 0 4px 12px rgba(106, 236, 225, 0.2);
+        .cta-button.primary {
+          background: linear-gradient(135deg, #7c3aed, #4f46e5);
+          color: #fff;
+          box-shadow: 0 4px 16px rgba(124,58,237,0.35);
         }
-        
-        .cta-button.secondary { 
-          background: rgba(255, 255, 255, 0.05); 
-          color: #fff; 
-          border: 1px solid rgba(255, 255, 255, 0.1); 
+
+        .cta-button.primary:hover {
+          box-shadow: 0 6px 24px rgba(124,58,237,0.55);
+        }
+
+        .cta-button.secondary {
+          background: rgba(255, 255, 255, 0.04);
+          color: #fff;
+          border: 1px solid rgba(255, 255, 255, 0.10);
         }
 
         .cta-button.secondary:hover {
-          border-color: #6aece1;
-          color: #6aece1;
+          border-color: rgba(139,92,246,0.45);
+          color: #a78bfa;
         }
 
         .footer-info { margin-top: 40px; color: #8e8e93; font-size: 13px; display: flex; align-items: center; gap: 8px; }
-        
-        .sparkle-icon { color: #6aece1; }
+
+        .sparkle-icon { color: #a78bfa; }
 
         @media (max-width: 1024px) { .cards-wrapper { grid-template-columns: repeat(2, 1fr); } }
         @media (max-width: 768px) { .cards-wrapper { grid-template-columns: 1fr; max-width: 320px; } }

@@ -38,43 +38,43 @@ const DEFAULT_CATEGORIES: CourseCategory[] = [
   {
     id: 1,
     title: 'Cyber Security',
-    learners: '12K+ learners',
+    learners: '28k learners',
     icon: <Rocket size={24} />,
   },
   {
     id: 2,
     title: 'Exam Preparation Kit',
-    learners: '8K+ learners',
+    learners: '18k learners',
     icon: <BookOpen size={24} />,
   },
   {
     id: 3,
     title: 'Data Science',
-    learners: '20K+ learners',
+    learners: '34k learners',
     icon: <Globe size={24} />,
   },
   {
     id: 4,
     title: 'Data Analytics',
-    learners: '6K+ learners',
+    learners: '22k learners',
     icon: <Palette size={24} />,
   },
   {
     id: 5,
     title: 'AI & Machine Learning',
-    learners: '4K+ learners',
+    learners: '41k learners',
     icon: <Sparkles size={24} />,
   },
   {
     id: 6,
     title: 'Career Transition Programs',
-    learners: '5K+ learners',
+    learners: '15k learners',
     icon: <TrendingUp size={24} />,
   },
   {
     id: 7,
     title: 'AI-Powered Learning Paths',
-    learners: '11K+ learners',
+    learners: '12k learners',
     icon: <Zap size={24} />,
   },
 ];
@@ -145,7 +145,6 @@ const CourseGrid: React.FC<CourseGridProps> = ({
 
       <style>{`
         .course-container {
-          background-color: #0B0E14;
           color: #ffffff;
           padding: 80px 20px;
           min-height: 100vh;
@@ -166,7 +165,9 @@ const CourseGrid: React.FC<CourseGridProps> = ({
         }
 
         .course-highlight {
-          color: #6aece1;
+          background: linear-gradient(90deg, #a78bfa, #60a5fa);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
         }
 
         .course-subtitle {
@@ -184,15 +185,15 @@ const CourseGrid: React.FC<CourseGridProps> = ({
           max-width: 1200px;
           margin-bottom: 60px;
           overflow: visible;
-          padding: 8px; /* gives shadow room to breathe inside the grid */
-          margin: -8px; /* compensate for padding so layout doesn't shift */
+          padding: 8px;
+          margin: -8px;
           width: calc(100% + 16px);
         }
 
         .course-card {
-          background: rgba(255, 255, 255, 0.03);
-          border: none;
-          border-radius: 24px;
+          background: linear-gradient(145deg, #162032 0%, #1d3353 55%, #1f3860 100%);
+          border: 1px solid rgba(255, 255, 255, 0.10);
+          border-radius: 20px;
           padding: 32px 24px;
           transition: all 0.3s ease;
           display: flex;
@@ -200,26 +201,49 @@ const CourseGrid: React.FC<CourseGridProps> = ({
           align-items: center;
           text-align: center;
           cursor: pointer;
-          box-sizing: border-box; /* Ensures padding is included in the width/height */
-          /* REMOVED: height: 100%; This was causing inconsistent heights on mobile */
-          box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+          box-sizing: border-box;
+          box-shadow:
+            0 1px 0 rgba(255,255,255,0.08) inset,
+            0 8px 28px rgba(0, 0, 0, 0.55);
+          position: relative;
+          overflow: hidden;
+        }
 
+        .course-card::before {
+          content: '';
+          position: absolute;
+          top: 0; left: 10%; right: 10%;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
+          pointer-events: none;
         }
 
         .course-card:hover {
           transform: translateY(-5px);
-          background: rgba(255, 255, 255, 0.05);
-          box-shadow: 0 0 0 1px #6aece1, 0 20px 45px rgba(0, 0, 0, 0.35);
+          border-color: rgba(139, 92, 246, 0.40);
+          box-shadow:
+            0 1px 0 rgba(255,255,255,0.10) inset,
+            0 20px 45px rgba(0, 0, 0, 0.65),
+            0 0 40px rgba(124, 58, 237, 0.12);
         }
 
         .course-icon-wrapper {
-          color: #6aece1;
+          color: #a78bfa;
           margin-bottom: 20px;
+          background: linear-gradient(135deg, rgba(139,92,246,0.20), rgba(79,70,229,0.08));
+          border: 1px solid rgba(139,92,246,0.20);
+          width: 52px;
+          height: 52px;
+          border-radius: 14px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 4px 14px rgba(124,58,237,0.18);
         }
 
         .course-cta-button {
-          background: rgba(255, 255, 255, 0.05);
-          border: 1px solid rgba(255, 255, 255, 0.1);
+          background: linear-gradient(135deg, #7c3aed, #4f46e5);
+          border: none;
           color: #ffffff;
           padding: 14px 32px;
           border-radius: 30px;
@@ -227,12 +251,14 @@ const CourseGrid: React.FC<CourseGridProps> = ({
           align-items: center;
           gap: 10px;
           cursor: pointer;
+          font-weight: 600;
           transition: 0.3s;
+          box-shadow: 0 4px 20px rgba(124,58,237,0.35);
         }
 
         .course-cta-button:hover {
-          background: #6aece1;
-          color: #0B0E14;
+          transform: scale(1.04);
+          box-shadow: 0 6px 28px rgba(124,58,237,0.55);
         }
       `}</style>
     </div>

@@ -289,7 +289,6 @@ const BuiltForEveryone: React.FC = () => {
       {/* STYLES */}
       <style>{`
         .built-everyone-shell {
-          background-color: #0a0b14;
           color: #ffffff;
           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
           padding: 80px 20px;
@@ -298,6 +297,8 @@ const BuiltForEveryone: React.FC = () => {
           flex-direction: column;
           gap: 100px;
           align-items: center;
+          position: relative;
+          z-index: 2;
         }
 
         .section {
@@ -318,7 +319,7 @@ const BuiltForEveryone: React.FC = () => {
         }
 
         .highlight {
-          background: linear-gradient(90deg, #6aece1, #1fb8ae);
+          background: linear-gradient(90deg, #a78bfa, #60a5fa);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
         }
@@ -330,7 +331,7 @@ const BuiltForEveryone: React.FC = () => {
           margin: 0 auto;
         }
 
-        /* --- DESKTOP/LAPTOP GRID STYLES (Original) --- */
+        /* --- GRID STYLES --- */
         .grid-small {
           display: grid;
           grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -339,213 +340,132 @@ const BuiltForEveryone: React.FC = () => {
 
         .grid-large {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+          grid-template-columns: repeat(3, 1fr);
           gap: 24px;
         }
-        /* --- END OF DESKTOP STYLES --- */
 
+        /* --- CARD: Solid dark neumorphic --- */
         .card {
-          background: rgba(255, 255, 255, 0.03);
-          border: 1px solid rgba(255, 255, 255, 0.08);
-          border-radius: 24px;
+          background: linear-gradient(145deg, #162032 0%, #1d3353 55%, #1f3860 100%);
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          border-radius: 18px;
           padding: 32px 24px;
-          transition: all 0.3s ease;
+          transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
           display: flex;
           flex-direction: column;
           align-items: center;
           text-align: center;
           cursor: pointer;
-          box-sizing: border-box; /* Ensures padding is included in the width/height */
-          /* REMOVED: height: 100%; This was causing inconsistent heights on mobile */
+          box-sizing: border-box;
+          position: relative;
+          overflow: hidden;
+          box-shadow:
+            0 1px 0 rgba(255,255,255,0.10) inset,
+            0 8px 32px rgba(0, 0, 0, 0.6);
+        }
+
+        /* Inner top-edge highlight — neumorphic light source */
+        .card::before {
+          content: '';
+          position: absolute;
+          top: 0; left: 10%; right: 10%;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.22), transparent);
+          pointer-events: none;
         }
 
         .card.large {
           align-items: flex-start;
           text-align: left;
-          padding: 40px;
+          padding: 36px;
         }
 
         .card:hover {
           transform: translateY(-5px);
-          background: rgba(255, 255, 255, 0.05);
-          border-color: rgba(106, 236, 225, 0.32);
-          box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+          border-color: rgba(106, 236, 225, 0.35);
+          box-shadow:
+            0 1px 0 rgba(255,255,255,0.12) inset,
+            0 18px 44px rgba(0, 0, 0, 0.7),
+            0 0 40px rgba(106, 236, 225, 0.10);
         }
 
         .icon-container {
-          background: rgba(106, 236, 225, 0.1);
-          color: #6aece1;
-          width: 48px;
-          height: 48px;
+          background: linear-gradient(135deg, rgba(139,92,246,0.20), rgba(79,70,229,0.08));
+          border: 1px solid rgba(139,92,246,0.22);
+          color: #a78bfa;
+          width: 46px;
+          height: 46px;
           border-radius: 12px;
           display: flex;
           align-items: center;
           justify-content: center;
-          margin-bottom: 20px;
-          flex-shrink: 0; /* Prevents the icon from shrinking */
+          margin-bottom: 18px;
+          flex-shrink: 0;
+          box-shadow: 0 4px 14px rgba(124,58,237,0.18);
         }
 
         .card-title {
-          font-size: 18px;
-          font-weight: 600;
-          margin-bottom: 12px;
+          font-size: 17px;
+          font-weight: 700;
+          margin-bottom: 10px;
+          color: #ffffff;
+          letter-spacing: -0.2px;
         }
 
         .card.large .card-title {
-          font-size: 22px;
+          font-size: 20px;
+          margin-bottom: 12px;
         }
 
         .card-description {
-          font-size: 14px;
-          color: #8e92a4;
-          line-height: 1.6;
+          font-size: 13.5px;
+          color: #94a3b8;
+          line-height: 1.65;
         }
 
         /* --- RESPONSIVE MEDIA QUERIES FOR ALL DEVICES --- */
 
-        /* Mobile (small phones) - up to 480px */
+        /* Mobile ≤ 480px */
         @media (max-width: 480px) {
-          .built-everyone-shell {
-            padding: 60px 16px;
-          }
-          
-          .main-title {
-            font-size: 32px;
-          }
-          
-          .subtitle {
-            font-size: 16px;
-            max-width: 100%;
-          }
-          
-          /* Grid layouts for mobile */
-          .grid-small,
-          .grid-large {
-            grid-template-columns: 1fr;
-            gap: 16px;
-          }
-          
-          /* Card styling for mobile */
-          .card {
-            width: 100%;
-            padding: 24px 20px;
-          }
-          
-          .card.large {
-            padding: 28px 22px;
-            text-align: left;
-            align-items: flex-start;
-          }
-          
-          .card-title {
-            font-size: 16px;
-          }
-          
-          .card-description {
-            font-size: 13px;
-          }
-          
-          .icon-container {
-            width: 44px;
-            height: 44px;
-          }
+          .built-everyone-shell { padding: 60px 16px; }
+          .main-title { font-size: 30px; }
+          .subtitle { font-size: 15px; max-width: 100%; }
+          .grid-small, .grid-large { grid-template-columns: 1fr; gap: 14px; }
+          .card { padding: 24px 20px; }
+          .card.large { padding: 26px 20px; align-items: flex-start; text-align: left; }
+          .card-title { font-size: 15px; }
+          .card-description { font-size: 13px; }
+          .icon-container { width: 42px; height: 42px; }
         }
 
-        /* Mobile (larger phones) - 481px to 768px */
+        /* Mobile 481–768px */
         @media (min-width: 481px) and (max-width: 768px) {
-          .built-everyone-shell {
-            padding: 70px 20px;
-          }
-          
-          .main-title {
-            font-size: 36px;
-          }
-          
-          /* Grid layouts for larger phones */
-          .grid-small {
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-          }
-          
-          .grid-large {
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-          }
-          
-          /* Card styling for larger phones */
-          .card {
-            padding: 28px 22px;
-          }
-          
-          .card.large {
-            padding: 32px 24px;
-          }
-          
-          .card-title {
-            font-size: 17px;
-          }
+          .built-everyone-shell { padding: 70px 20px; }
+          .main-title { font-size: 34px; }
+          .grid-small { grid-template-columns: repeat(2, 1fr); }
+          .grid-large { grid-template-columns: repeat(2, 1fr); }
+          .card { padding: 26px 20px; }
+          .card.large { padding: 28px 22px; }
         }
 
-        /* Tablet - 769px to 1024px */
+        /* Tablet 769–1024px */
         @media (min-width: 769px) and (max-width: 1024px) {
-          .built-everyone-shell {
-            padding: 75px 30px;
-          }
-          
-          .main-title {
-            font-size: 40px;
-          }
-          
-          /* Grid layouts for tablets */
-          .grid-small {
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-          }
-          
-          .grid-large {
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-          }
-          
-          /* Card styling for tablets */
-          .card {
-            padding: 30px 24px;
-          }
-          
-          .card.large {
-            padding: 34px 26px;
-          }
-          
-          .card-title {
-            font-size: 18px;
-          }
+          .built-everyone-shell { padding: 75px 30px; }
+          .main-title { font-size: 38px; }
+          .grid-small { grid-template-columns: repeat(3, 1fr); }
+          .grid-large { grid-template-columns: repeat(2, 1fr); }
+          .card { padding: 28px 22px; }
+          .card.large { padding: 32px 26px; }
         }
 
-        /* Desktop - 1025px and above */
+        /* Desktop ≥ 1025px */
         @media (min-width: 1025px) {
-          .built-everyone-shell {
-            padding: 80px 40px;
-          }
-          
-          .main-title {
-            font-size: 42px;
-          }
-          
-          /* Grid layouts for desktop */
-          .grid-small {
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 20px;
-          }
-          
-          .grid-large {
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 24px;
-          }
-          
-          /* Card styling for desktop */
-          .card {
-            padding: 32px 24px;
-          }
-          
-          .card.large {
-            padding: 40px;
-          }
+          .built-everyone-shell { padding: 80px 40px; }
+          .main-title { font-size: 42px; }
+          .grid-small { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; }
+          .grid-large { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+          .card { padding: 32px 24px; }
+          .card.large { padding: 36px; }
         }
       `}</style>
     </div>

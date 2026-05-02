@@ -134,25 +134,26 @@ const Whatisvormirex = (props: Props) => {
         }
 
         .vx-chat-card {
-          background: rgba(255, 255, 255, 0.03);
+          background: linear-gradient(145deg, #162032 0%, #1d3353 55%, #1f3860 100%);
           border-radius: 24px;
-          border: 1px solid rgba(255, 255, 255, 0.10);
+          border: 1px solid rgba(139,92,246,0.22);
           padding: 24px;
           max-width: 450px;
           width: 100%;
-          box-shadow: 0 20px 40px rgba(0,0,0,0.45);
+          box-shadow:
+            0 1px 0 rgba(255,255,255,0.08) inset,
+            0 20px 50px rgba(0,0,0,0.55),
+            0 0 40px rgba(124,58,237,0.08);
           position: relative;
           overflow: hidden;
         }
 
-        /* subtle accent glow */
         .vx-chat-card::before {
           content: "";
           position: absolute;
-          inset: -2px;
-          background: radial-gradient(600px 200px at 20% 0%,
-            rgba(106, 236, 225, 0.14),
-            transparent 60%);
+          top: 0; left: 8%; right: 8%;
+          height: 1px;
+          background: linear-gradient(90deg, transparent, rgba(255,255,255,0.18), transparent);
           pointer-events: none;
         }
 
@@ -166,14 +167,14 @@ const Whatisvormirex = (props: Props) => {
         .vx-avatar {
           width: 40px;
           height: 40px;
-          background: linear-gradient(135deg, #6aece1, #1fb8ae);
+          background: linear-gradient(135deg, #7c3aed, #4f46e5);
           border-radius: 50%;
           display: flex;
           align-items: center;
           justify-content: center;
           box-shadow:
-            0 10px 24px rgba(0, 0, 0, 0.35),
-            0 0 0 1px rgba(106, 236, 225, 0.25) inset;
+            0 6px 20px rgba(124,58,237,0.40),
+            0 0 0 1px rgba(139,92,246,0.30) inset;
         }
 
         .vx-header-name {
@@ -184,15 +185,15 @@ const Whatisvormirex = (props: Props) => {
           display: flex;
           gap: 6px;
           font-size: 12px;
-          color: #63f2c9;
+          color: #a78bfa;
         }
 
         .vx-dot {
           width: 6px;
           height: 6px;
-          background: #63f2c9;
+          background: #a78bfa;
           border-radius: 50%;
-          box-shadow: 0 0 0 3px rgba(99, 242, 201, 0.15);
+          box-shadow: 0 0 0 3px rgba(167,139,250,0.18);
         }
 
         .vx-chat-body {
@@ -220,17 +221,16 @@ const Whatisvormirex = (props: Props) => {
           font-size: 14px;
         }
 
-        /* UPDATED: user bubble uses Vormirex accent */
         .vx-user .vx-message-bubble {
-          background: rgba(106, 236, 225, 0.18);
-          border: 1px solid rgba(106, 236, 225, 0.28);
-          color: #eafffb;
+          background: rgba(124, 58, 237, 0.18);
+          border: 1px solid rgba(139,92,246,0.32);
+          color: #e9d5ff;
           border-radius: 18px 18px 4px 18px;
           box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
         }
 
         .vx-ai .vx-message-bubble {
-          background: rgba(255, 255, 255, 0.05);
+          background: rgba(255, 255, 255, 0.04);
           border: 1px solid rgba(255, 255, 255, 0.08);
           color: #c9d1d9;
           border-radius: 18px 18px 18px 4px;
@@ -254,7 +254,7 @@ const Whatisvormirex = (props: Props) => {
         .vx-dots span {
           width: 4px;
           height: 4px;
-          background: rgba(106, 236, 225, 0.85);
+          background: rgba(167, 139, 250, 0.85);
           border-radius: 50%;
           animation: blink 1.4s infinite;
         }
@@ -272,9 +272,8 @@ const Whatisvormirex = (props: Props) => {
           line-height: 1.05;
         }
 
-        /* UPDATED: Vormirex gradient */
         .vx-gradient {
-          background: linear-gradient(90deg, #6aece1, #1fb8ae);
+          background: linear-gradient(90deg, #a78bfa, #60a5fa);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
         }
@@ -299,11 +298,10 @@ const Whatisvormirex = (props: Props) => {
           align-items: flex-start;
         }
 
-        /* UPDATED: check icon uses accent */
         .vx-check {
-          color: #6aece1;
+          color: #a78bfa;
           margin-top: 2px;
-          filter: drop-shadow(0 0 10px rgba(106, 236, 225, 0.25));
+          filter: drop-shadow(0 0 10px rgba(167,139,250,0.30));
         }
       `}</style>
     </div>

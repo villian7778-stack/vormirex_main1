@@ -142,6 +142,8 @@ const Footer = (props: Props) => {
 
       <style>{`
         .footer-container {
+          position: relative;
+          z-index: 2;
           background-color: #050a14;
           color: #94a3b8;
           padding: 80px 20px 40px;
@@ -228,9 +230,9 @@ const Footer = (props: Props) => {
         }
 
         .social-icon:hover {
-          background: #00ffc822;
-          color: #00ffc8;
-          border-color: #00ffc8;
+          background: rgba(139,92,246,0.18);
+          color: #a78bfa;
+          border-color: rgba(139,92,246,0.50);
           transform: translateY(-3px);
         }
 
@@ -273,14 +275,14 @@ const Footer = (props: Props) => {
         }
 
         .footer-link:hover {
-          color: #00ffc8;
+          color: #a78bfa;
           padding-left: 5px;
         }
 
         .soon-badge {
           font-size: 10px;
-          background: #1e293b;
-          color: #00ffc8;
+          background: #1e1040;
+          color: #a78bfa;
           padding: 2px 6px;
           border-radius: 4px;
           text-transform: uppercase;
